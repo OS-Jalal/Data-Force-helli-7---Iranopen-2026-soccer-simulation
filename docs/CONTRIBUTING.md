@@ -21,21 +21,21 @@ Include the Webots version, Python/NumPy versions, simulator commit, robot names
 
 ## Validation
 
-For syntax checking from the repository root:
+To run the tests from the repository root:
 
 </div>
 
 <div dir="ltr" align="left">
 
 ```bash
-python -m compileall -q rcj_soccer_team_yellow
+python -m unittest discover -s tests -v
 ```
 
 </div>
 
 <div dir="ltr" align="left">
 
-This command does not run a Webots match. Validate runtime changes in Webots with the official simulator. Include the versions and findings in the pull request. Check the known source findings in [TECHNICAL.md](TECHNICAL.md) before modifying the role protocol or supervisor handling.
+This command does not run a Webots match. Validate runtime changes with `tests/play_match.py` and a clone of the official simulator. Include the versions and findings in the pull request. Check the known source findings in [TECHNICAL.md](TECHNICAL.md) before modifying the role protocol or supervisor handling.
 
 ## Licensing
 

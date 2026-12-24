@@ -1,0 +1,4 @@
+# Keep the controller byte for byte as published, so SOURCE_SHA256SUMS.txt matches on every system.
+rcj_soccer_team_yellow/*.py -text
+SOURCE_SHA256SUMS.txt text eol=lf
+*.gif binary
