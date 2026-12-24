@@ -6,6 +6,12 @@
 
 [English](README.md) | [فارسی](README.fa.md)
 
+[![CI](https://github.com/OS-Jalal/Data-Force-helli-7---Iranopen-2026-soccer-simulation/actions/workflows/ci.yml/badge.svg)](https://github.com/OS-Jalal/Data-Force-helli-7---Iranopen-2026-soccer-simulation/actions/workflows/ci.yml)
+
+![Data Force (yellow) scoring twice against the official sample team](docs/media/match.gif)
+
+*Data Force plays yellow, the simulator's sample team plays blue.*
+
 Python controllers for the yellow team in the Webots-based **RCJ Soccer Simulation** environment, released by **Data Force helli 7**, Allameh Helli 7 High School (SAMPAD), Iran.
 
 ## Competition and team
@@ -24,15 +30,28 @@ Python controllers for the yellow team in the Webots-based **RCJ Soccer Simulati
 | MohammedHossein Ghaffary | Equal, direct contribution to the team code |
 | Alireza Bashiri vasegh | Equal, direct contribution to the team code |
 | Sobhan Barzegar | Equal, direct contribution to the team code |
-| Mohammadhasan Heydarifar | Equal, direct contribution to the team code |
+| Mohammadhossein Heydarifar | Equal, direct contribution to the team code |
 
 The project was started from scratch by the team, as reported by its mentor. The team application is distinguished from the official simulator infrastructure and bundled interface code: see [NOTICE](NOTICE). All four members contributed equally; separate specialist roles are not assigned here.
 
 Competition reference: [official league page](https://iranopenrobocup.ir/leagues/junior-soccer-simulation-secondary). Team membership and placement above were supplied by the mentor; the results table could not be independently retrieved during documentation preparation.
 
+## Match results
+
+Full 10-minute matches of the published code against the **official sample team**, in Webots R2025a with simulator revision `4461036`:
+
+| Match | Data Force | Sample team |
+| :--- | :---: | :---: |
+| 1 | 23 | 0 |
+| 2 | 30 | 0 |
+| 3 | 25 | 0 |
+| 4 | 21 | 0 |
+
+No controller error was reported in any of them. For comparison, the sample team playing yellow against itself lost 1–4 in one match. The sample team is a simple starting point for beginners, so these scores say nothing about results against other competition teams.
+
 ## What is included?
 
-This repository contains the **complete controller folder supplied for publication**, consisting of 11 Python files. It does **not** bundle the simulator world, referee, blue-team controller, textures, Webots application, match recordings, or original Git history. Obtain the simulation infrastructure from the [official RCJ Soccer Simulator](https://github.com/robocup-junior/rcj-soccersim).
+This repository contains the **complete controller folder supplied for publication**, consisting of 11 Python files, plus tests in `tests/`. It does **not** bundle the simulator world, referee, blue-team controller, textures, Webots application, match recordings, or original Git history. Obtain the simulation infrastructure from the [official RCJ Soccer Simulator](https://github.com/robocup-junior/rcj-soccersim).
 
 The controller source is preserved byte for byte from the supplied archive. This documentation release does not certify that the supplied snapshot is identical to the exact code executed during the final match.
 
@@ -193,9 +212,22 @@ See [technical notes](docs/TECHNICAL.md) for packet formats, important constants
 
 ## Validation and limitations
 
-Documentation preparation checked all 11 files for Python syntax, imported the local modules, and exercised representative message/data paths outside Webots. The source files were compared with the supplied archive to verify byte preservation.
+The tests in `tests/test_controller.py` run without Webots. They cover the control loop with simulated devices, ball localization, role assignment, progress tracking and the source checksums. `tests/play_match.py` plays a match in Webots against the sample team and fails if a controller reports an error. CI runs both.
 
-**No full Webots match was run in the preparation environment.** Static/import checks do not establish match performance, complete behavior correctness, exact competition reproducibility, or compatibility with every upstream version. Known source-review findings are recorded in [docs/TECHNICAL.md](docs/TECHNICAL.md); the original controller was not silently changed.
+</div>
+
+<div dir="ltr" align="left">
+
+```bash
+python -m unittest discover -s tests -v
+python tests/play_match.py ../rcj-soccersim --webots "C:/Program Files/Webots/msys64/mingw64/bin/webotsw.exe"
+```
+
+</div>
+
+<div dir="ltr" align="left">
+
+On Linux, leave out `--webots` if `webots` is on PATH. These checks do not establish exact competition reproducibility or compatibility with every simulator version. Known source-review findings are recorded in [docs/TECHNICAL.md](docs/TECHNICAL.md); the original controller was not silently changed.
 
 ## Reuse and attribution
 
@@ -216,6 +248,6 @@ Please describe the change, the environment used, and how you tested it. For beh
 
 - [Contributing](docs/CONTRIBUTING.md)
 - [Validation record](docs/VALIDATION.md)
-- [Publishing guide](docs/PUBLISH.md)
+- [Release notes](docs/RELEASE_NOTES.md)
 
 </div>

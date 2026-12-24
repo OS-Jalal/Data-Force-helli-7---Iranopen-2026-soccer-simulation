@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+
+  match:
+    name: Webots match
+    runs-on: ubuntu-latest
+    container: cyberbotics/webots:R2025a-ubuntu22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: robocup-junior/rcj-soccersim
+          ref: 446103610b63544dba784068b18a1c68b71433fc
+          path: simulator
+      - name: Install Python and NumPy
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq python3-pip xvfb > /dev/null
+          python3 -m pip install -r requirements.txt
+      - name: Play a 10 minute match
+        run: xvfb-run --auto-servernum python3 tests/play_match.py simulator --webots /usr/local/webots/webots
+        env:
+          USER: root

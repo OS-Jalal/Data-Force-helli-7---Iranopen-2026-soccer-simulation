@@ -22,6 +22,17 @@ Upstream setup reference: robocup-junior/rcj-soccersim, commit 446103610b63544db
 
 The source archive had no LICENSE, README, world file, lockfile, or Git history. The publication adds documentation, requirements, ignore rules, Apache-2.0 licensing, upstream attribution, and source checksums; it does not alter controller source.
 
-No Webots executable was available. No full match or physical simulation was run. Competition placement and equal contributions are supplied by the mentor; the official league results table could not be independently retrieved during preparation. No final-match source identity is asserted.
+No Webots executable was available on 2026-10-19, and no full match or physical simulation was run then. Competition placement and equal contributions are supplied by the mentor; the official league results table could not be independently retrieved during preparation. No final-match source identity is asserted.
+
+## Update, 2026-12-24
+
+- Webots R2025a on Windows 11, Python 3.13, NumPy 2.5.5.
+- Four 600-second matches against the official sample team at simulator commit 4461036 ended 23–0, 30–0, 25–0 and 21–0.
+- One more match with simulator commit a195015, whose world targets Webots R2027a, ended 25–0. It also ran in Webots R2025a, which warned about the newer world version.
+- No controller printed a traceback or a runtime error in these five matches.
+- The sample team lost 1–4 against itself in one match.
+- `tests/test_controller.py` was added. The missing return value and the third role field are recorded there as expected failures.
+- `.gitattributes` was added because Git on Windows could convert line endings, after which the published checksums no longer matched.
+- The controller source is unchanged.
 
 </div>

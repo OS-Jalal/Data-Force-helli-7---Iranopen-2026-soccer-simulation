@@ -7,7 +7,7 @@
 Initial public source release for Data Force helli 7, the first-place team in the Junior Soccer Simulation Secondary league at Iran Open RoboCup 2026, as reported by the team's mentor.
 
 - School: Allameh Helli 7 High School (SAMPAD), Iran.
-- Equal code contributors: MohammedHossein Ghaffary, Alireza Bashiri vasegh, Sobhan Barzegar, Mohammadhasan Heydarifar.
+- Equal code contributors: MohammedHossein Ghaffary, Alireza Bashiri vasegh, Sobhan Barzegar, Mohammadhossein Heydarifar.
 - Mentor: Ali Asghar Jalalieh.
 - All 11 supplied Python controller files preserved without source edits.
 - English and Persian README files, setup instructions, technical review notes, source checksums, and Apache-2.0 licensing with upstream attribution.
