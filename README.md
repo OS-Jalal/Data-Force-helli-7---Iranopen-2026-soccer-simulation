@@ -30,7 +30,7 @@ Python controllers for the yellow team in the Webots-based **RCJ Soccer Simulati
 | MohammedHossein Ghaffary | Equal, direct contribution to the team code |
 | Alireza Bashiri vasegh | Equal, direct contribution to the team code |
 | Sobhan Barzegar | Equal, direct contribution to the team code |
-| Mohammadhasan Heydarifar | Equal, direct contribution to the team code |
+| Mohammadhossein Heydarifar | Equal, direct contribution to the team code |
 
 The project was started from scratch by the team, as reported by its mentor. The team application is distinguished from the official simulator infrastructure and bundled interface code: see [NOTICE](NOTICE). All four members contributed equally; separate specialist roles are not assigned here.
 
